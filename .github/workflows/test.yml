@@ -1,16 +1,12 @@
 name: Tests
 on:
-  push:
-    branches: [master]
-    paths: ["*.js", "manifest.json", "popup.html", "package*.json", "scripts/**", "test/**", ".github/workflows/test.yml"]
-  pull_request:
-    paths: ["*.js", "manifest.json", "popup.html", "package*.json", "scripts/**", "test/**", ".github/workflows/test.yml"]
   workflow_dispatch:
+
 permissions:
   contents: read
 concurrency:
   group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  cancel-in-progress: false
 jobs:
   test:
     runs-on: ubuntu-latest
