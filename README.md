@@ -1,40 +1,18 @@
 # Streaming Regional Filter (India)
 
-Hide Indian movies and shows on **Netflix** and **Prime Video** in Chrome.
-The extension checks titles against a bundled Wikidata catalog, so it needs
-no API key and makes no network requests. It changes what you see in the
-browser without changing your account or recommendations.
+A Chrome extension that hides Indian movies and shows from **Netflix** and
+**Prime Video**, including mixed recommendation rows, search cards, and banners.
 
-| What you see | What the filter does by default |
-| --- | --- |
-| A mixed row such as “Top 10 in India” | Checks each card and keeps the other titles visible. |
-| A category such as “Hindi Movies” | Hides the entire row, which can include foreign dubs. |
-| A search result or featured banner | Checks the title and any available origin or release year. |
+## Install or update
 
-## Install in Chrome
+1. Open `chrome://extensions` and turn on **Developer mode**.
+2. Click **Load unpacked** and select this folder.
+3. After updating the files, click **Reload** on the extension's card.
+4. Refresh open Netflix / Prime Video tabs so they load the new scripts.
 
-1. On GitHub, choose **Code → Download ZIP** and extract the archive.
-2. Open `chrome://extensions` and turn on **Developer mode**.
-3. Click **Load unpacked** and select the extracted folder containing `manifest.json`.
-4. Refresh any open Netflix or Prime Video tabs. Filtering starts automatically.
-
-**To update**, replace the files in the folder you loaded, click **Reload**
-on the extension’s card in `chrome://extensions`, then refresh the streaming tabs.
-
-## Try it and adjust the filter
-
-Open the extension popup, uncheck **Filter enabled**, then click **Save**.
-Hidden cards and rows return in open tabs. Check it again and save to resume
-filtering. You only need to refresh tabs after installing or updating the extension.
-
-- **A foreign title disappeared?** Turn off **Hide shared-name titles too**
-  and save. This keeps titles the catalog flags as ambiguous when the card
-  lacks explicit origin information. The option is on by default.
-- **Want to hide something else?** Enter one word or phrase per line and
-  save. For example, `space` matches “Lost in Space” but skips “Spaceballs”.
-  These rules apply to titles and category headings on both services,
-  regardless of origin. Remove the line and save to restore anything hidden
-  only by that rule.
+The popup's **Filter enabled** and **Save** controls apply settings to already
+loaded tabs. Disabling restores hidden elements; removing a custom term restores
+its matches without refreshing.
 
 ## Automatic filtering
 
@@ -51,22 +29,32 @@ fallback for missing catalog records and familiar short names.
   language-edition suffixes, and “The Movie” suffixes.
 - **Origin metadata:** uses explicit country-of-origin metadata when a card
   supplies it. A dub's audio language or Indic script alone is not origin proof.
-- **Dynamic pages:**** rechecks lazy-loaded posters, text/label changes, new cards,
+- **Regional categories:** hides explicitly Indian/language category rows while
+  filtering individual titles in mixed rows such as “Top 10 in India.”
+- **Dynamic pages:** rechecks lazy-loaded posters, text/label changes, new cards,
   and recycled cards. There is no periodic whole-page polling.
 
-## Supported pages
+**Hide shared-name titles too** is on by default for stronger filtering. Foreign
+productions with the same name may also disappear when the card has no year or
+origin information. Turn this option off to preserve ambiguous matches. Explicit
+origin information and available years help avoid mismatching foreign productions.
+
+Optional extra words or titles (one per line) apply across both sites. Custom
+terms use normalized whole-word/phrase matching.
+
+### Supported pages
 
 - Netflix `www.netflix.com`: browse rows, title cards, search/galleries, billboards.
 - Prime Video `*.primevideo.com`: modern `article`/list cards, poster-only cards,
   search/detail links, featured banners and carousels.
-- Amazon `www.amazon.com`, `www.amazon.in`, `www.amazon.co.uk`: `/gp/video/` pages, including `/detail/` and
+- Amazon `.com`, `.in`, `.co.uk`: `/gp/video/` pages, including `/detail/` and
   `/dp/` links within those pages.
 
 ## Privacy and limitations
 
 Filtering happens locally with only the `storage` permission. The extension
 makes **no network requests**, sends no browsing history to a service, and does
-not change either platform's recommendations or account settings. Settings, including custom terms, sync
+not change either platform's recommendations or account settings. Settings sync
 through Chrome; the catalog is bundled with the extension.
 
 This is broader than a hand-picked list, but cannot guarantee every title is
